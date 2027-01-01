@@ -4,45 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f3e0f7">
-  <title>TG Stats — Telegram analytics</title>
+  <meta name="description" content="A private, local-first dashboard for understanding your Telegram activity.">
+  <title>TG Stats — Your Telegram, in perspective</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/"><span class="brand-mark">t.</span><span>TG Stats</span></a>
-    <div class="top-actions"><span class="status" id="connection">Checking connection…</span><button class="icon-button" id="theme-toggle" aria-label="Toggle theme">◐</button></div>
+    <a class="brand" href="/" aria-label="TG Stats home"><span class="brand-mark">t.</span><span>TG Stats</span></a>
+    <div class="top-actions"><span class="status" id="connection" role="status">Checking connection</span><button class="icon-button" id="theme-toggle" aria-label="Switch color theme" title="Switch theme"><span aria-hidden="true">◐</span></button></div>
   </header>
   <main class="page">
     <section class="intro">
-      <div><p class="eyebrow">PERSONAL TELEGRAM ANALYTICS</p><h1>Your Telegram,<br><span>in perspective.</span></h1><p class="subtext">A clear view of your conversations and activity.</p></div>
-      <div class="intro-orb" aria-hidden="true"><span>tg</span></div>
+      <div class="intro-copy"><p class="eyebrow">PERSONAL TELEGRAM ANALYTICS</p><h1>Your Telegram,<br><span>in perspective.</span></h1><p class="subtext">Understand your conversations, rhythm and activity — with data from your own account.</p></div>
+      <div class="intro-art" aria-hidden="true"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><span>tg</span><i class="art-dot"></i></div>
     </section>
 
     <section class="panel auth-panel" id="auth-panel">
-      <div class="panel-heading"><div><p class="eyebrow">ACCOUNT CONNECTION</p><h2>Connect Telegram</h2></div><span class="step" id="auth-step">01 / 02</span></div>
-      <p class="muted" id="auth-help">Enter your phone number with the international country code. The login code is entered only in this local dashboard.</p>
-      <form id="phone-form" class="auth-form"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" placeholder="+996…" required><button class="primary" type="submit">Send login code</button></form>
-      <form id="code-form" class="auth-form hidden"><label for="code">Telegram login code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="Code" required><button class="primary" type="submit">Verify code</button></form>
-      <form id="password-form" class="auth-form hidden"><label for="password">Two-step verification password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password" required><button class="primary" type="submit">Verify password</button></form>
-      <p class="notice" id="notice" role="status"></p>
+      <div class="panel-heading"><div><p class="eyebrow">ACCOUNT CONNECTION</p><h2>Connect Telegram</h2></div><span class="step" id="auth-step">STEP 01 / 02</span></div>
+      <p class="muted auth-copy" id="auth-help">Sign in with your phone number. Telegram will send a login code to your account or via SMS.</p>
+      <form id="phone-form" class="auth-form"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" placeholder="+996 555 000 000" required><button class="primary" type="submit">Send login code <span aria-hidden="true">↗</span></button></form>
+      <form id="code-form" class="auth-form hidden"><label for="code">Telegram login code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter the code" required><button class="primary" type="submit">Verify code <span aria-hidden="true">↗</span></button></form>
+      <form id="password-form" class="auth-form hidden"><label for="password">Two-step verification password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your Telegram password" required><button class="primary" type="submit">Verify password <span aria-hidden="true">↗</span></button></form>
+      <p class="notice" id="notice" role="status" aria-live="polite"></p>
+      <div class="privacy-note"><span aria-hidden="true">⌑</span><span>Your session stays on this device. Never share login codes or passwords.</span></div>
     </section>
 
     <section class="dashboard hidden" id="dashboard">
-      <div class="welcome-row"><div><p class="eyebrow">OVERVIEW</p><h2 id="welcome">Your activity</h2><p class="muted" id="account-label"></p></div><button class="quiet-button" id="logout">Disconnect</button></div>
-      <div class="periods" role="group" aria-label="Analytics period"><button data-days="7">7 days</button><button class="selected" data-days="30">30 days</button><button data-days="90">90 days</button></div>
+      <div class="welcome-row"><div><p class="eyebrow">YOUR ACCOUNT</p><h2 id="welcome">Activity overview</h2><p class="muted" id="account-label"></p></div><button class="quiet-button" id="logout">Disconnect</button></div>
+      <div class="section-line"><span class="eyebrow">ACTIVITY WINDOW</span><div class="periods" role="group" aria-label="Analytics period"><button data-days="7">7 days</button><button class="selected" data-days="30">30 days</button><button data-days="90">90 days</button></div></div>
       <div class="metrics">
-        <article class="metric"><span>Total messages</span><strong id="total-messages">—</strong><small>Retrieved from your chats</small></article>
-        <article class="metric"><span>Sent</span><strong id="sent-messages">—</strong><small>Outgoing messages</small></article>
-        <article class="metric"><span>Received</span><strong id="received-messages">—</strong><small>Incoming messages</small></article>
-        <article class="metric"><span>Active chats</span><strong id="active-chats">—</strong><small>With activity in period</small></article>
+        <article class="metric"><div class="metric-top"><span>Total messages</span><span class="metric-icon">✳</span></div><strong id="total-messages">—</strong><small>Messages found</small></article>
+        <article class="metric"><div class="metric-top"><span>Sent</span><span class="metric-icon">↗</span></div><strong id="sent-messages">—</strong><small>Outgoing messages</small></article>
+        <article class="metric"><div class="metric-top"><span>Received</span><span class="metric-icon">↙</span></div><strong id="received-messages">—</strong><small>Incoming messages</small></article>
+        <article class="metric"><div class="metric-top"><span>Active chats</span><span class="metric-icon">◎</span></div><strong id="active-chats">—</strong><small>With activity in period</small></article>
       </div>
       <div class="content-grid">
-        <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">MESSAGE VOLUME</p><h2>Activity</h2></div><span class="legend"><i></i> Messages</span></div><div class="chart" id="chart"><p class="muted">Loading activity…</p></div></article>
-        <article class="panel top-panel"><div class="panel-heading"><div><p class="eyebrow">MOST ACTIVE</p><h2>Top conversations</h2></div></div><div id="top-chats" class="top-chats"></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">MESSAGE VOLUME</p><h2>Daily activity</h2></div><span class="legend"><i></i> Messages</span></div><div class="chart" id="chart"><p class="muted">Loading activity…</p></div><div class="chart-scale"><span>Older</span><span>Today</span></div></article>
+        <article class="panel top-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR MOST ACTIVE</p><h2>Top conversations</h2></div></div><div id="top-chats" class="top-chats"></div></article>
       </div>
       <p class="footnote" id="updated-at"></p>
     </section>
-    <footer>Private by design · Data is read from your Telegram account</footer>
+    <footer><span class="footer-mark">t.</span><span>Private by design</span><span class="footer-separator">·</span><span>Analytics are retrieved from your Telegram account</span><a href="https://github.com/suyziss/tg-stat" target="_blank" rel="noreferrer">Source code ↗</a></footer>
   </main>
   <script src="/static/app.js"></script>
 </body>
