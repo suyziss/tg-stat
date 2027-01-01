@@ -176,7 +176,7 @@ async def stats(days: int = 30):
     total_messages = 0
     total_incoming = 0
     total_outgoing = 0
-    dialogs = await current.get_dialogs(limit=100)
+    dialogs = await current.get_dialogs(limit=50)
 
     for dialog in dialogs:
         entity = dialog.entity
@@ -185,7 +185,8 @@ async def stats(days: int = 30):
         incoming = 0
         outgoing = 0
         try:
-            async for message in current.iter_messages(entity, limit=1500, offset_date=start):
+            # Scan recent messages and stop once history crosses the selected period.
+            async for message in current.iter_messages(entity, limit=750):
                 if not message.date:
                     continue
                 message_date = message.date.replace(tzinfo=timezone.utc) if message.date.tzinfo is None else message.date.astimezone(timezone.utc)
